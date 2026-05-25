@@ -1,0 +1,1467 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body, html {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.main-wrapper {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #2a2a72 0%, #009ffd 100%);
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.view-container {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: absolute;
+    transition: opacity 0.5s ease;
+    background-color: transparent;
+}
+
+.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* --- LOGIKA ANIMASI JATUH & MANTUL --- */
+@keyframes bounceFall {
+    0% {
+        top: -120vh;
+        opacity: 0;
+    }
+    50% {
+        top: 0;
+        opacity: 1;
+    }
+    70% {
+        top: -80px;
+    }
+    85% {
+        top: 0;
+    }
+    93% {
+        top: -20px;
+    }
+    100% {
+        top: 0;
+        opacity: 1;
+    }
+}
+
+.animate-fall {
+    animation: bounceFall 1.2s ease-out forwards;
+}
+
+/* LANDING PAGE STYLES */
+.content-stack {
+    position: relative;
+    width: 800px;
+    height: 550px;
+}
+
+.box-main {
+    position: absolute;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    opacity: 0;
+    top: -120vh;
+}
+
+.photo-frame {
+    width: 700px;
+    height: 450px;
+    left: 50px;
+    z-index: 1;
+    overflow: hidden;
+}
+
+.photo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.welcome-banner {
+    width: 600px;
+    height: 200px;
+    bottom: 30px;
+    right: 50px;
+    z-index: 2;
+    background: rgba(0, 0, 50, 0.9);
+    background-image: url('circuit_bg.png');
+    background-size: cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+}
+
+.banner-text h1 { 
+    font-size: 55px; 
+    font-family: serif; 
+}
+
+.banner-text p { 
+    font-size: 50px; 
+    font-family: monospace; 
+    font-weight: bold; 
+    color: #00d2ff; 
+    text-shadow: 0 0 10px #00d2ff;
+}
+
+/* LOADING PAGE STYLES */
+.loading-content {
+    text-align: center;
+    color: white;
+}
+
+.cat-loader {
+    width: 300px;
+    height: 300px;
+    margin: 0 auto 30px;
+    animation: pulse 1.5s infinite ease-in-out;
+}
+
+.cat-loader img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.05); opacity: 0.8; }
+}
+
+.booting-text {
+    letter-spacing: 5px;
+    margin-bottom: 15px;
+    font-family: monospace;
+    font-size: 24px;
+}
+
+.progress-bar {
+    width: 500px;
+    height: 12px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 5px;
+    margin: 0 auto;
+    overflow: hidden;
+    border: 1px solid #00d2ff;
+}
+
+.progress-fill {
+    width: 0%;
+    height: 100%;
+    background: #00d2ff;
+    box-shadow: 0 0 15px #00d2ff;
+}
+
+.footer-hint {
+    position: absolute;
+    bottom: 30px;
+    color: white;
+    font-size: 12px;
+    letter-spacing: 2px;
+    opacity: 0.7;
+}
+/* Mengubah background khusus untuk halaman loading saja */
+#loading-page {
+    background-color: #000000 !important; /* Memaksa warna jadi hitam pekat */
+    z-index: 9999; /* Memastikan layar hitam berada paling depan */
+}
+
+/* Pastikan transisi opacity tetap ada agar tidak kaku */
+#loading-page.view-container {
+    background: black;
+    transition: opacity 0.5s ease;
+}
+
+/* =========================================
+   MENU UTAMA STYLES (PORTFOLIO PAGE)
+   ========================================= */
+
+/* 1. Background Foto Wajah (Menutupi gradient biru) */
+#portfolio-page {
+    /* Kita paksa background hitam dulu sebagai dasar agar tidak biru */
+    background-color: #000 !important; 
+    z-index: 10;
+}       
+.background-face {
+    position: absolute;
+    inset: 0;
+    background-image: url('poto pribadi.jpeg'); /* Menggunakan foto yang sama dengan landing */
+    background-size: cover;
+    background-position: center;
+    filter: brightness(0.6); /* Agak gelap supaya teks putih terbaca */
+    z-index: -1;
+}
+
+/* 2. Pola Titik-Titik Putih (Dot Pattern) */
+.dot-pattern {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 50%; /* Hanya bagian atas sesuai referensi */
+    background-image: radial-gradient(rgba(255, 255, 255, 0.3) 1.5px, transparent 1.5px);
+    background-size: 35px 35px;
+    z-index: -1;
+}
+
+/* 3. Banner Biru Transparan di Tengah */
+.blue-banner {
+    position: relative;
+    background: rgba(30, 60, 150, 0.45); /* Biru Transparan */
+    backdrop-filter: blur(8px); /* Efek kaca */
+    padding: 40px 80px;
+    text-align: center;
+    border-radius: 5px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    z-index: 10;
+}
+
+.pixel-text {
+    font-family: 'VT323', 'Courier New', monospace; /* Font Google Pixel kamu */
+    font-size: 70px;
+    color: white;
+    line-height: 0.85;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    text-shadow: 3px 3px 0px rgba(0, 0, 0, 0.5);
+}
+
+/* 4. Navigasi Atas (YT & Back) */
+.top-nav {
+    position: absolute;
+    top: 25px;
+    width: 95%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 20;
+}
+
+.yt-pill {
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    padding: 10px 25px; /* Sedikit ditambah paddingnya agar proporsional */
+    border-radius: 30px;
+    display: flex;
+    align-items: center; /* Menjaga logo & teks tetap sejajar vertikal */
+    gap: 15px;           /* Jarak antara teks dan logo */
+    cursor: pointer;
+    font-size: 30px;
+    font-family: 'Urbanist', sans-serif; /* Sesuai gambar yang terlihat clean */
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    line-height: 1;      /* Menghilangkan ruang kosong tambahan di atas/bawah teks */
+}
+
+/* Tambahan: Efek hover agar lebih interaktif */
+.yt-pill:hover {
+    background: rgba(30, 30, 30, 0.9);
+    transform: scale(1.05);
+    transition: 0.2s;
+}
+
+.back-btn {
+    width: 45px;
+    height: 45px;
+    background: rgba(0, 0, 0, 0.8);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* 5. Galeri 4 Foto Kecil */
+.gallery-row {
+    position: absolute;
+    bottom: 110px;
+    display: flex;
+    gap: 500px;
+    z-index: 10;
+}
+
+.thumb {
+    width: 140px;
+    height: 140px;
+    border: 3px solid white;
+    object-fit: cover;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+    transition: transform 0.3s ease;
+    cursor: pointer;
+}
+
+.thumb:hover {
+    transform: scale(1.1) translateY(-10px);
+    border-color: #00d2ff;
+}
+
+/* 6. Status Bar Hitam Permanen */
+.status-bar {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 70px;
+    background: #000000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+}
+
+.nav-icons {
+    display: flex;
+    gap: 100px;
+}
+
+.box-icon {
+    width: 50px;
+    height: 50px;
+    background: white;
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.box-icon.active {
+    background: white;
+    outline: 4px solid #00d2ff;
+}
+
+.time-info {
+    position: absolute;
+    right: 40px;
+    color: white;
+    text-align: right;
+    font-family: 'Courier New', monospace;
+}
+
+#clock { font-size: 20px; font-weight: bold; margin-bottom: -5px; }
+#date { font-size: 12px; opacity: 0.7; }
+
+/* Pastikan #loading-page punya background hitam */
+#loading-page {
+    background-color: black !important;
+}
+
+/* Kotak putihnya tetap 50px */
+.box-icon {
+    width: 50px;
+    height: 50px;
+    background: white;
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    overflow: hidden;
+    
+    /* TAMBAHKAN PADDING: Semakin besar angkanya, semakin kecil ikon di dalamnya */
+    padding: 10px; 
+    box-sizing: border-box;
+}
+
+/* Gambar ikon dari Flaticon */
+.status-icon {
+    /* Paksa gambar mengikuti ukuran kotak yang sudah dipotong padding */
+    width: 100%;
+    height: 100%;
+    
+    /* Supaya gambar tidak gepeng dan tetap proporsional */
+    object-fit: contain; 
+    display: block;
+}   
+
+/* =========================================
+   HALAMAN PF STYLES
+   ========================================= */
+
+/* Background Abstrak Biru-Ungu Ganti Total */
+.background-abstract {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(145deg, #0f0c20 0%, #15103a 40%, #060411 100%);
+    /* Jika kamu punya gambar abstrak silakan pakai ini: */
+    /* background-image: url('background_abstrak.jpg'); */
+    background-size: cover;
+    background-position: center;
+    z-index: -1;
+}
+
+/* Tombol Kiri Atas & Kanan Atas */
+.top-left-logo {
+    position: absolute;
+    top: 25px;
+    left: 40px;
+    width: 45px;
+    height: 45px;
+    background: white;
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 30;
+}
+
+.back-btn-pf {
+    position: absolute;
+    top: 25px;
+    right: 40px;
+    width: 45px;
+    height: 45px;
+    background: rgba(0, 0, 0, 0.8);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    z-index: 30;
+}
+
+/* Wrapper Utama Konten */
+.pf-content-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 10;
+    width: 100%;
+}
+
+/* Foto Profil Bulat */
+.profile-circle {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 4px solid #009ffd;
+    box-shadow: 0 0 25px rgba(0, 159, 253, 0.5);
+    margin-bottom: 25px;
+}
+
+.profile-circle img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Tulisan Track Record */
+.track-record-title {
+    background: white;
+    color: black;
+    font-family: 'Urbanist', sans-serif;
+    font-size: 22px;
+    font-weight: bold;
+    padding: 6px 30px;
+    letter-spacing: 1px;
+    margin-bottom: 60px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+/* Jalur Jalur Menu Horizontal */
+.horizontal-menu-road {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(30, 60, 150, 0.3);
+    backdrop-filter: blur(5px);
+    padding: 40px 60px;
+    width: 85%;
+    max-width: 1000px;
+    border-radius: 4px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Kotak Item Menu */
+.menu-box-item {
+    width: 180px;
+    height: 110px;
+    background: #000;
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.box-inner-content {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-family: 'Urbanist', sans-serif;
+    transition: all 0.3s ease;
+}
+
+/* Text default di dalam kotak */
+.main-label {
+    font-size: 20px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+/* Text "See ->" yang tersembunyi */
+.hover-see {
+    position: absolute;
+    font-size: 26px;
+    color: #00d2ff;
+    font-weight: bold;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.3s ease;
+}
+
+.hover-see i {
+    font-size: 32px;
+    margin-left: 4px;
+}
+
+/* === LOGIKA HOVER (TAMPILAN KURSOR DEKAT) === */
+.menu-box-item:hover {
+    border-color: #00d2ff;
+    box-shadow: 0 0 15px rgba(0, 210, 255, 0.4);
+    background: #050505;
+}
+
+.menu-box-item:hover .main-label {
+    opacity: 0;
+    transform: translateY(-20px);
+}
+
+.menu-box-item:hover .hover-see {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Garis penghubung dan titik slider */
+.road-line {
+    flex-grow: 1;
+    height: 2px;
+    background: rgba(255, 255, 255, 0.4);
+    position: relative;
+    margin: 0 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.road-dot {
+    width: 14px;
+    height: 14px;
+    background: white;
+    border-radius: 50%;
+    box-shadow: 0 0 8px white;
+}
+
+/* === ANIMASI SLIDE UNTUK HALAMAN BARU (KOSONGAN) === */
+.sub-page-slide-out {
+    position: absolute;
+    top: 0;
+    right: -100%; /* Sembunyi di kanan luar layar */
+    width: 100%;
+    height: calc(100% - 70px); /* Menyisakan ruang untuk status bar */
+    background: #0d0b18;
+    z-index: 25;
+    transition: transform 0.5s cubic-bezier(0.1, 1, 0.1, 1);
+}
+
+.sub-page-slide-in {
+    transform: translateX(-100%); /* Geser masuk ke kiri */
+}
+
+/* =========================================
+   ISI KONTEN ABOUT & ANIMASI BINGKAI JATUH
+   ========================================= */
+
+/* Wadah Scroll jika ke depan kontennya sangat panjang */
+.about-scroll-wrapper {
+    width: 100%;
+    height: 100%;
+    overflow-y: auto;
+    padding: 60px 40px;
+    box-sizing: border-box;
+}
+
+/* Pengaturan Layout Segmen 1 (Flexbox Kiri & Kanan) */
+.about-section-one {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 60px;
+    max-width: 1100px;
+    margin: 40px auto 0 auto;
+}
+
+/* --- KONTEN BINGKAI FOTO GANTUNG --- */
+.hanging-frame-container {
+    position: relative;
+    width: 280px;
+    height: 340px;
+    transform-origin: top center; /* Supaya engsel ayunan goyangnya dari atas tali */
+    
+    /* PENTING: Memicu animasi saat halaman dimunculkan */
+    animation: dropAndSwing 1.8s ease-out forwards;
+}
+
+/* Gambar Bingkai Kayu + Tali */
+.wood-frame-mesh {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    position: relative;
+    z-index: 5;
+}
+
+/* Foto Pribadi di Dalam Bingkai */
+.inner-photo {
+    position: absolute;
+    top: 24%; /* Menyesuaikan area kosong di dalam bingkai kayu gantung */
+    left: 10%;
+    width: 80%;
+    height: 56%;
+    overflow: hidden;
+    z-index: 2;
+}
+
+.inner-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* --- LOGIKA ANIMASI JATUH & GOYANG (SWING) --- */
+@keyframes dropAndSwing {
+    0% {
+        transform: translateY(-500px) rotate(0deg); /* Jatuh dari atas layar luar */
+        opacity: 0;
+    }
+    30% {
+        transform: translateY(0px) rotate(15deg); /* Menyentuh titik bawah, langsung mental miring kanan */
+        opacity: 1;
+    }
+    50% {
+        transform: translateY(0px) rotate(-10deg); /* Berayun balik ke kiri (Goyang 1) */
+    }
+    70% {
+        transform: translateY(0px) rotate(6deg); /* Berayun balik ke kanan (Goyang 2) */
+    }
+    85% {
+        transform: translateY(0px) rotate(-3deg); /* Redaman ayunan terakhir ke kiri */
+    }
+    100% {
+        transform: translateY(0px) rotate(0deg); /* Berhenti total di tengah */
+    }
+}
+
+/* --- KONTEN BLOK TEKS DESKRIPSI --- */
+.about-text-block {
+    flex: 1;
+    color: white;
+    font-family: 'Courier New', Courier, monospace; /* Teks bergaya retro mesin ketik sesuai gambar */
+    text-align: left;
+}
+
+/* Judul Badge Abu-abu */
+.badge-title {
+    display: inline-block;
+    background: #3a3a3a;
+    color: #ffffff;
+    padding: 6px 16px;
+    font-size: 25px;
+    font-weight: bold;
+    margin-bottom: 25px;
+    border-radius: 2px;
+}
+
+/* Paragraf Deskripsi */
+.desc-para {
+    font-size: 19px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+    letter-spacing: 0.5px;
+}
+
+/* =========================================
+   STYLE PARALAKS SEGMEN 2 (ABOUT ME)
+   ========================================= */
+
+.about-section-two {
+    position: relative;
+    width: 100%;
+    height: 750px; /* Memberikan ruang tinggi yang cukup untuk efek scroll */
+    margin-top: 100px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+/* Wadah utama tumpukan layer */
+.parallax-group-container {
+    position: relative;
+    width: 600px;
+    height: 600px;
+}
+
+/* Layer dasar paralaks */
+.parallax-layer {
+    position: absolute;
+    transition: transform 0.1s ease-out; /* Agar transisi scroll terasa smooth */
+    will-change: transform;
+}
+
+/* --- FOTO TENGAH (CENTER) --- */
+.layer-center {
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 2;
+}
+
+.center-photo-circle {
+    width: 240px;
+    height: 240px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 3px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+}
+
+.center-photo-circle img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* --- 4 FOTO MOMEN SEKITAR --- */
+.layer-card {
+    width: 200px;
+    height: 160px;
+    overflow: hidden;
+    border-radius: 35px; /* Membuat sudut tumpul melengkung sesuai gambar */
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+    z-index: 3;
+}
+
+.layer-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Penentuan posisi melingkar */
+.top-left-card {
+    top: 20px;
+    left: 0px;
+}
+
+.top-right-card {
+    top: 20px;
+    right: 0px;
+}
+
+.bottom-left-card {
+    bottom: 40px;
+    left: 0px;
+}
+
+.bottom-right-card {
+    bottom: 40px;
+    right: 0px;
+}
+
+/* Menyesuaikan padding scroll wrapper agar space bawah lebih lega */
+.about-scroll-wrapper {
+    padding-bottom: 150px;
+}
+
+/* =========================================
+   STYLE ACADEMIC JOURNEY (SEMESTER 1-5)
+   ========================================= */
+
+.about-section-three {
+    width: 100%;
+    max-width: 1300px; /* Diperlebar agar memenuhi layar laptop */
+    margin: 120px auto 0 auto;
+    padding: 0 40px;
+    box-sizing: border-box;
+}
+
+/* Kotak Judul Utama */
+.academic-title-box {
+    display: block;
+    background: #ffffff;
+    padding: 15px 40px;
+    width: fit-content;
+    margin: 0 auto 80px auto;
+    border: 2px solid #000000;
+    box-shadow: 6px 6px 0px #3a3a3a;
+}
+
+.academic-main-title {
+    color: #000000;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 36px;
+    font-weight: bold;
+    margin: 0;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* Wadah Timeline Relatif terhadap Garis */
+.timeline-container {
+    position: relative;
+    width: 100%;
+    margin-top: 40px;
+}
+
+/* Garis Putih Vertikal di Tengah Jalur */
+.timeline-line {
+    position: absolute;
+    left: 30%; /* Mengatur posisi poros garis pembatas agar proporsional */
+    top: 0;
+    bottom: 0;
+    width: 6px;
+    background: #ffffff;
+    transform: translateX(-50%);
+    z-index: 1;
+}
+
+/* Baris Flexbox untuk tiap Semester */
+.timeline-row {
+    display: flex;
+    width: 100%;
+    margin-bottom: 50px;
+    position: relative;
+    z-index: 2;
+}
+
+/* Bagian Kiri: Kotak Judul Semester */
+.timeline-left-block {
+    width: 30%;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding-right: 40px;
+    box-sizing: border-box;
+}
+
+.semester-card {
+    background: #cccccc;
+    color: #000000;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 22px;
+    font-weight: bold;
+    padding: 20px 30px;
+    border: 3px solid #000000;
+    box-shadow: 5px 5px 0px #555555;
+    min-width: 220px;
+    text-align: center;
+}
+
+/* Bagian Tengah: Bulatan Engsel Panah (Node) */
+.timeline-center-node {
+    width: 0;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.node-circle {
+    width: 45px;
+    height: 45px;
+    background: #cccccc;
+    border: 3px solid #000000;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: absolute;
+    transform: translateX(-50%);
+    color: #000000;
+    font-size: 16px;
+}
+
+/* Bagian Kanan: Box Isi Deskripsi Besar */
+.timeline-right-block {
+    width: 70%;
+    padding-left: 40px;
+    box-sizing: border-box;
+}
+
+.journey-desc-box {
+    background: #ffffff;
+    color: #000000;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 20px;
+    line-height: 1.6;
+    padding: 30px;
+    border: 3px solid #000000;
+    box-shadow: 8px 8px 0px #222222;
+    text-align: left;
+}
+
+/* Badges di dalam deskripsi */
+.desc-badge-row {
+    display: flex;
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.tech-badge {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #000000;
+    color: #ffffff;
+    padding: 6px 12px;
+    font-size: 14px;
+    font-weight: bold;
+    border-radius: 3px;
+}
+
+/* =========================================
+   STYLE FOOTER ABOUT (DARK MODE - CUSTOM)
+   ========================================= */
+
+.about-footer-dark {
+    width: 100%;
+    background-color: #000000; /* Hitam arang pekat */
+    border-top: none; /* GARIS ATAS DIHILANGKAN SESUAI REQUEST */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 50px 20px; /* Padding atas-bawah sedikit dinaikkan agar lebih seimbang */
+    box-sizing: border-box;
+    margin-top: 300px; /* Jarak renggang dari timeline semester 5 */
+}
+
+/* Sisi Kiri: Nama & Copyright */
+.about-footer-dark .footer-left {
+    display: flex;
+    flex-direction: column;
+    gap: 90px 0px; /* Jarak antara nama besar dan copyright */
+}
+
+.about-footer-dark .footer-name {
+    color: #ffffff; 
+    font-family: 'Impact', 'Arial Black', sans-serif; /* GAYA TULISAN KEREN, TEBAL & TEGAS */
+    font-size: 150px; /* UKURAN DIBUAT BESAR MANTAP */
+    font-weight: 900;
+    letter-spacing: 10px; /* Memberi ruang antar-huruf agar estetik */
+    margin: 0;
+    text-transform: uppercase;
+    line-height: 1;
+}
+
+.about-footer-dark .footer-copyright {
+    color: #888888; /* Sedikit lebih redup agar fokus mata tetap ke nama kamu */
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 20px;
+    margin: 0;
+    letter-spacing: 1px;
+}
+
+/* Sisi Kanan: Ikon Sosial Transparan */
+.about-footer-dark .footer-right {
+    display: flex;
+    gap: 15px;
+}
+
+.about-footer-dark .footer-social-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent; 
+    color: #ffffff; 
+    font-size: 22px;
+    width: 42px;
+    height: 42px;
+    border: 2px solid #ffffff; 
+    text-decoration: none;
+    transition: all 0.2s ease-in-out;
+}
+
+/* Efek Hover Tombol */
+.about-footer-dark .footer-social-icon:hover {
+    background: #ffffff;
+    color: #111111; 
+    transform: translateY(-3px); 
+    box-shadow: 0px 4px 10px rgba(255, 255, 255, 0.2);
+}
+
+        
+
+/* ========================================================
+   1. PILAR UTAMA WADAH UTAMA (AMANKAN JAVASCRIPT & TOMBOL)
+   ======================================================== */
+#project-page-container {
+    position: fixed;
+    top: 0;
+    right: -100%; 
+    width: 100%;
+    height: 100%;
+    z-index: 999;
+    background-color: #121214; 
+    transition: transform 0.5s ease-in-out;
+}
+
+#project-page-container.project-page-slide-in {
+    transform: translateX(-100%);
+}
+
+.project-scroll-wrapper {
+    width: 100%;
+    height: 100%;
+    overflow-y: auto;
+    padding: 40px 0; 
+    box-sizing: border-box;
+}
+
+/* ========================================================
+   2. HEADER BANNER UTAMA ALL PROJECT
+   ======================================================== */
+.project-header-top {
+    text-align: center;
+    margin-bottom: 200px;
+    margin-top: 20px;
+}
+
+.project-title-banner {
+    display: inline-block;
+    background: linear-gradient(135deg, #6366f1, #a855f7);
+    color: #ffffff;
+    font-size: 2.6rem;
+    font-weight: 900;
+    padding: 15px 50px;
+    border-radius: 14px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    box-shadow: 0 8px 25px rgba(99, 102, 241, 0.5);
+}
+
+.project-subtitle-hint {
+    color: #9ca3af;
+    margin-top: 18px;
+    font-size: 1.2rem;
+    font-style: italic;
+}
+
+/* ========================================================
+   3. BANNER INTRO (2 LAPIS: GAMBAR DIBELAKANG & KOTAK PUTIH DI DEPAN)
+   ======================================================== */
+.project-intro-banner {
+    width: 95%;
+    max-width: 1450px;
+    margin: 0 auto 40px auto;
+    height: 260px; 
+    position: relative; 
+    margin-bottom:  250px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden; 
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+}
+
+/* Kotak Belakang (IMG Background Asli) */
+.intro-banner-bg-img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; 
+    z-index: 1; 
+}
+
+/* Kotak Depan (Kotak Teks Putih) */
+.project-intro-text-box {
+    position: relative;
+    z-index: 2; 
+    color: #ffffff;
+    width: 85%; 
+    padding: 1px 5px;
+    font-size: 2.4rem; 
+    line-height: 1.6;
+    text-align: center;
+    box-sizing: border-box;
+    font-family: 'Georgia', serif;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* ========================================================
+   4. GALERI 10 KOTAK BESAR (POLA PAPAN CATUR SELANG-SELING)
+   ======================================================== */
+/* Container Utama: Membuat grid yang responsif */
+.project-chess-gallery {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr); 
+    gap: 20px;
+    
+    /* TAMBAHKAN DUA BARIS INI: */
+    padding: 0 100px; /* Space di kiri dan kanan (50px) */
+    max-width: 14000px; /* Membatasi lebar maksimal agar tidak terlalu melar */
+    margin: 0 auto; /* Memastikan galeri berada di tengah layar */
+}
+
+/* Base style untuk setiap box */
+.gallery-box {
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    padding: 12px; /* Memberi jarak antara frame dan gambar */
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    background: #ffffff;
+}
+
+.gallery-box:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 20px 30px rgba(0,0,0,0.15);
+}
+
+/* Styling Gambar */
+.gallery-box img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 12px;
+    display: block;
+}
+
+/* Variasi Warna Frame (Memberi identitas unik tiap box) */
+.box-style-white { border: 2px solid #e0e0e0; }
+.box-style-brown-dark { background: #4b3621; }
+.box-style-coral { background: #ff7f50; }
+.box-style-black-red { background: linear-gradient(135deg, #2c3e50, #c0392b); }
+.box-style-terracotta { background: #e2725b; }
+.box-style-navy { background: #1a2a6c; }
+
+/* Menambahkan efek overlay halus saat hover */
+.gallery-box::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255,255,255,0.1);
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.gallery-box:hover::after {
+    opacity: 1;
+};
+
+/* ========================================================
+   5. TIMELINE DAFTAR PROYEK RAKSASA (SATU PER BARIS & PROPORSI CENTER)
+   ======================================================== */
+.project-timeline-container {
+    width: 95%; 
+    max-width: 1450px; 
+    margin: 0 auto; 
+    display: flex;
+    flex-direction: column;
+    gap: 50px; 
+    box-sizing: border-box;
+}
+
+.project-item-row {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* KOTAK KIRI: Bingkai Abu-abu Raksasa */
+.project-box-left-gray {
+    flex: 0 0 580px; 
+    background: #d1d5db; 
+    padding: 35px; 
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4);
+}
+
+.project-photo-frame {
+    width: 100%;
+    height: 280px; 
+    background: #1f1f22; 
+    overflow: hidden;
+}
+
+.project-photo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* BAGIAN TENGAH: Panah Hubung Penempel */
+.project-arrow-center {
+    flex: 0 0 65px; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #ffffff; 
+    height: 60px; 
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    z-index: 2;
+    position: relative;
+}
+
+.arrow-icon-img {
+    width: 38px;
+    height: auto;
+}
+
+/* KOTAK KANAN: Kartu Penjelasan Putih Melar Panjang */
+.project-box-right-white {
+    flex: 1; 
+    background: #ffffff;
+    color: #1f2937;
+    padding: 40px 50px; 
+    display: flex;
+    flex-direction: column;
+    height: 350px; 
+    box-sizing: border-box;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+.project-item-title {
+    font-size: 1.9rem; 
+    color: #000000;
+    margin: 0 0 15px 0;
+    font-weight: 900; 
+    border-bottom: 3px solid #e5e7eb;
+    padding-bottom: 10px;
+}
+
+.project-white-scroll-area {
+    flex: 1;
+    overflow-y: auto;
+}
+
+.project-brief-desc {
+    font-size: 1.25rem; 
+    line-height: 1.6;
+    color: #111827;
+    margin: 0;
+}
+
+.project-tools-used {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #4f46e5;
+    margin-top: 15px;
+    display: inline-block;
+}
+
+/* Scrollbar internal kartu putih raksasa */
+.project-white-scroll-area::-webkit-scrollbar {
+    width: 8px;
+}
+.project-white-scroll-area::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 4px;
+}   
+
+
+/* Container Utama Overview Grid 2 Kolom */
+.new-project-overview-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* Membagi rata menjadi 2 kolom */
+    gap: 24px;
+    padding: 200px;
+    background: #1e112a; /* Warna background ungu gelap sesuai contoh */
+}
+
+/* Kotak Kartu Proyek */
+.modern-project-card {
+    background: #2d1b3e; /* Warna ungu kartu */
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Bagian Gambar */
+.card-media-header img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Bagian Konten Teks */
+.card-info-body {
+    padding: 20px;
+}
+
+.card-project-title {
+    color: #ffffff;
+    font-size: 1.4rem;
+    margin-bottom: 10px;
+    font-family: sans-serif;
+}
+
+.card-project-desc {
+    color: #bfaecf;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    margin-bottom: 20px;
+}
+
+/* Pembungkus Badge Tech Stack */
+.card-tech-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+/* Tombol Badge Kecil ala Contoh */
+.badge-item {
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    padding: 6px 14px;
+    font-size: 0.75rem;
+    font-weight: bold;
+    border-radius: 6px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+/* Responsive Mobile (Otomatis jadi 1 kolom kalau layarnya kecil) */
+@media (max-width: 768px) {
+    .new-project-overview-grid {
+        grid-template-columns: 1fr;
+        padding: 15px;
+    }
+}
+
+#education-page-container {
+    position: fixed; /* Kunci agar menutupi layar */
+    top: 0;
+    left: 0;
+    width: 100vw; /* Lebar penuh layar */
+    height: 100vh; /* Tinggi penuh layar */
+    background: #000000; /* Warna background sesuai desain */
+    z-index: 9999; /* Memastikan dia paling depan */
+    
+    /* Animasi Transisi */
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    transform: translateX(100%); /* Sembunyi di kanan saat awal */
+}
+
+/* Saat aktif, geser ke posisi 0 */
+#education-page-container.sub-page-active {
+    transform: translateX(0);
+}
+/* Layout Kontainer Utama */
+.education-scroll-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 20px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.education-header h1 {
+    font-size: 3rem;
+    color: transparent;
+    -webkit-text-stroke: 1px #fff;
+    margin-bottom: 50px;
+    text-transform: uppercase;
+    letter-spacing: 5px;
+}
+
+/* Grid List Sertifikat */
+.cert-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    width: 100%;
+}
+
+/* Kartu Sertifikat */
+.cert-item {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    padding: 20px;
+    transition: 0.4s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    backdrop-filter: blur(5px);
+}
+
+.cert-item:hover {
+    transform: translateY(-10px);
+    background: rgba(255, 255, 255, 0.1);
+    border-color: #00d4ff;
+}
+
+/* Logo Box */
+.cert-logo-box {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    overflow: hidden;
+    margin-bottom: 15px;
+    border: 2px solid #fff;
+}
+
+.cert-logo-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Sertifikat Image Box */
+.cert-img-box {
+    width: 100%;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.cert-img-box img {
+    width: 100%;
+    display: block;
+    transition: 0.5s;
+}
+
+.cert-img-box img:hover {
+    transform: scale(1.05);
+}

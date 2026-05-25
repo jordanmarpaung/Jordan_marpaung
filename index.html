@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JordanIT - Landing Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="main-wrapper">
+        
+        <div id="landing-page" class="view-container">
+            <div class="content-stack">
+                
+                <div class="box-main photo-frame">
+                    <img src="poto pribadi.jpeg" alt="Jordan Photo">
+                </div>
+
+                <div class="box-main welcome-banner">
+                    <div class="banner-text">
+                        <h1>Welcome to</h1>
+                        <p>JordanIT</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="footer-hint">
+                CLICK Ctrl + Alt TO CONTINUE
+            </div>
+        </div>
+
+        <div id="loading-page" class="view-container hidden">
+            <div class="loading-content">
+                <div class="cat-loader">
+                    <img src="404 error page with cat.gif" alt="Loading Cat">
+                </div>
+                <div class="status-container">
+                    <h2 class="booting-text">Webisite ini masih tahap pengembangan...</h2>
+                    <div class="progress-bar">
+                        <div class="progress-fill"></div>
+                    </div>
+                    <p class="timer">ESTIMATED: <span id="time-left">1.0</span>s</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="portfolio-page" class="view-container hidden">
+            <div class="background-face"></div>
+            
+            <div class="dot-pattern"></div>
+
+            <div class="top-nav">
+                <div class="yt-pill" onclick="window.open('https://youtube.com', '_blank')">
+                    Lagu Pilihan 
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/0/09/YouTube_full-color_icon_%282017%29.svg" width="35">
+                </div>     
+                <div class="back-btn"   onclick="location.reload()">
+                    <img src="back.png" width="20" style="filter: invert(1);">
+                </div>
+            </div>
+
+            <div class="blue-banner">
+                <h1 class="pixel-text">IT Intern | Web</h1>
+                <h1 class="pixel-text">Developer</h1>
+            </div>
+
+            <div class="gallery-row">
+                <img src="poto 1.jpeg" class="thumb" alt="Project 1">
+                <img src="poto 2.jpeg" class="thumb" alt="Project 2">
+                <img src="poto 3.jpeg" class="thumb" alt="Project 3">
+                <img src="poto 4.jpeg" class="thumb" alt="Project 4">
+            </div>
+
+            <div class="status-bar">
+                <div class="nav-icons">
+                    <div class="box-icon active">
+                        <img src="home.png" alt="Home" class="status-icon">
+                    </div>
+                    
+                    <div class="box-icon">
+                        <img src="game-controller.png" alt="Game" class="status-icon">
+                    </div>
+                    
+                    <div class="box-icon">
+                        <img src="pf.png" alt="Portfolio" class="status-icon">
+                    </div>
+                </div>
+                <div class="time-info">
+                    <p id="clock">00:00</p>
+                    <p id="date">00/00/0000</p>
+                </div>
+            </div>
+        </div>  
+
+            <div id="pf-page" class="view-container hidden">
+                <div class="background-abstract"></div>
+
+                <div class="top-left-logo">
+                    <img src="pf.png" width="50" alt="Logo">
+                </div>
+
+                <div class="back-btn-pf" onclick="backToMenu()">
+                    <img src="back.png" width="20" style="filter: invert(1);">
+                </div>
+
+                <div class="pf-content-wrapper">
+                    <div class="profile-circle">
+                        <img src="poto pribadi.jpeg" alt="Jordan Profile">
+                    </div>
+
+                    <div class="track-record-title">Track Record</div>
+
+                    <div class="horizontal-menu-road">
+                        
+                        <div class="menu-box-item" onclick="slideNextPage('about')">
+                            <div class="box-inner-content text-about">
+                                <span class="main-label">ABOUT</span>
+                                <span class="hover-see">See <i class="fa-solid fa-arrow-right"></i></span>
+                            </div>
+                        </div>
+
+                        <div class="road-line"><div class="road-dot"></div></div>
+
+                        <div class="menu-box-item" onclick="slideNextPage('project')">
+                            <div class="box-inner-content text-project">
+                                <span class="main-label">Project</span>
+                                <span class="hover-see">See <i class="fa-solid fa-arrow-right"></i></span>
+                            </div>
+                        </div>
+
+                        <div class="road-line"><div class="road-dot"></div></div>
+
+                        <div class="menu-box-item" onclick="slideNextPage('education')">
+                            <div class="box-inner-content text-tech">
+                                <span class="main-label">Education</span>
+                                <span class="hover-see">See <i class="fa-solid fa-arrow-right"></i></span>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            <div id="sub-page-container" class="sub-page-slide-out">
+                <div class="about-scroll-wrapper">
+                    
+                    <div class="about-section-one">
+                        <div class="hanging-frame-container">
+                            <img src="bingkai 2.png" class="wood-frame-mesh" alt="Frame">
+                            <div class="inner-photo">
+                                <img src="poto pribadi.jpeg" alt="Jordan About">
+                            </div>
+                        </div>
+
+                        <div class="about-text-block">
+                            <div class="badge-title">It's More About me.</div>
+                            <p class="desc-para">
+                                I am an Informatics Engineering student at the Adventist University of Indonesia with a strong interest in programming. I have experience in website development, ranging from simple to complex projects. Furthermore, I have IT support skills, including hardware and software troubleshooting, system installation, and computer system maintenance.
+                            </p>
+                            <p class="desc-para">
+                                I am accustomed to working both independently and in a team. I am a fast learner and highly motivated to grow in the information technology world.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="about-section-two">
+                        <div class="parallax-group-container">
+                            
+                            <div class="parallax-layer layer-center" data-speed="0.2">
+                                <div class="center-photo-circle">
+                                    <img src="poto pribadi.jpeg" alt="Jordan Center">
+                                </div>
+                            </div>
+
+                            <div class="parallax-layer layer-card top-left-card" data-speed="0.6">
+                                <img src="about 1 poto.jpeg" alt="Moment 1">
+                            </div>
+
+                            <div class="parallax-layer layer-card top-right-card" data-speed="0.5">
+                                <img src="about poto 2.jpeg" alt="Moment 2">
+                            </div>
+
+                            <div class="parallax-layer layer-card bottom-left-card" data-speed="0.7">
+                                <img src="about 3.jpeg" alt="Moment 3">
+                            </div>
+
+                            <div class="parallax-layer layer-card bottom-right-card" data-speed="0.55">
+                                <img src="about 4.jpeg" alt="Moment 4">
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="about-section-three">
+                        
+                        <div class="academic-title-box">
+                            <h1 class="academic-main-title">Academic Journey</h1>
+                        </div>
+
+                        <div class="timeline-container">
+                            <div class="timeline-line"></div>
+
+                            <div class="timeline-row">
+                                <div class="timeline-left-block">
+                                    <div class="semester-card">Semester 1 (2023)</div>
+                                </div>
+                                <div class="timeline-center-node">
+                                    <div class="node-circle"><i class="fa-solid fa-arrow-right"></i></div>
+                                </div>
+                                <div class="timeline-right-block">
+                                    <div class="journey-desc-box">
+                                        <p>Semester 1 saya mempelajari dasar-dasar pemrograman menggunakan bahasa C++ dan C#. Materi yang saya dipelajari meliputi tipe data, variabel, konstanta, manipulator output seperti endl dan setw(), serta fungsi input khusus seperti getch() dan getche(). Di akhir semester, saya mengimplementasikan seluruh pemahaman ini dengan membuat sebuah projek akhir berupa aplikasi Five-in-One berbasis konsol (CLI).</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="timeline-row">
+                                <div class="timeline-left-block">
+                                    <div class="semester-card">Semester 2 (2024)</div>
+                                </div>
+                                <div class="timeline-center-node">
+                                    <div class="node-circle"><i class="fa-solid fa-arrow-right"></i></div>
+                                </div>
+                                <div class="timeline-right-block">
+                                    <div class="journey-desc-box">
+                                        <p>Pada semester 2, saya mendalami materi lanjutan menggunakan bahasa C, termasuk konsep pemrograman berorientasi objek dasar. Materi yang dipelajari meliputi penggunaan array, fungsi rekursif, pembuatan tabel, implementasi algoritma pencarian (searching) dan algoritma pengurutan (sorting), serta pengelolaan operasi file. Di akhir semester, saya mengimplementasikan seluruh pemahaman ini dengan membuat sebuah projek akhir berupa Aplikasi Pendataan Kepegawaian Hotel</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="timeline-row">
+                                <div class="timeline-left-block">
+                                    <div class="semester-card">Semester 3 (2024)</div>
+                                </div>
+                                <div class="timeline-center-node">
+                                    <div class="node-circle"><i class="fa-solid fa-arrow-right"></i></div>
+                                </div>
+                                <div class="timeline-right-block">
+                                    <div class="journey-desc-box">
+                                        <p>Pada semester 3, saya fokus mendalami pengembangan web dasar serta Pemrograman Berorientasi Objek (PBO) menggunakan bahasa Java. Di dalam Web 1, saya mempelajari HTML untuk menyusun kerangka dan struktur halaman seperti texts, media, serta form, menggunakan CSS sebagai pengatur estetika visual, tata letak (layouting), dan responsivitas tampilan, serta memanfaatkan framework Tailwind CSS dengan pendekatan utility-first untuk mempercepat proses styling secara konsisten langsung di dalam kode HTML. Sementara itu, pada mata kuliah PBO Java, saya menguasai pengelolaan tipe data, manipulasi teks (string), serta implementasi konsep objek dunia nyata melalui struktur class, object, atribut, dan method guna membangun kode program yang modular. Di akhir semester, saya mengimplementasikan seluruh pemahaman ini dengan membuat sebuah projek akhir berupa Aplikasi Pendataan Kepegawaian Hotel.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="timeline-row">
+                                <div class="timeline-left-block">
+                                    <div class="semester-card">Semester 4 (2025)</div>
+                                </div>
+                                <div class="timeline-center-node">
+                                    <div class="node-circle"><i class="fa-solid fa-arrow-right"></i></div>
+                                </div>
+                                <div class="timeline-right-block">
+                                    <div class="journey-desc-box">
+                                        <p>Pada semester 4 (Web 2), saya membangun aplikasi full-stack modern menggunakan React untuk membuat antarmuka frontend yang interaktif, serta Nest.js dan TypeScript untuk membangun sistem backend yang aman dan terstruktur. Penyimpanan data dikelola menggunakan database relasional PostgreSQL, sementara alur kode program disimpan di GitHub sebelum akhirnya saya deploy ke Vercel agar aplikasi bisa diakses secara daring. Di akhir semester, saya mengimplementasikan seluruh pembelajaran ini untuk membuat sebuah projek akhir berupa Aplikasi Pemesanan Hotel Online Efisien Berbasis React dan Nest.js</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="timeline-row">
+                                <div class="timeline-left-block">
+                                    <div class="semester-card">Semester 5 (2025)</div>
+                                </div>
+                                <div class="timeline-center-node">
+                                    <div class="node-circle"><i class="fa-solid fa-arrow-right"></i></div>
+                                </div>
+                                <div class="timeline-right-block">
+                                    <div class="journey-desc-box">
+                                        <p>Pada semester 5, saya mendalami pengembangan aplikasi menggunakan Framework .NET dan bahasa C#. Materi yang dipelajari meliputi konsep OOP lanjutan, manajemen files/streams, integrasi database, serta arsitektur web modern menggunakan ASP.NET Core MVC, Razor Pages, dan Blazor. Di akhir semester, saya membuat sebuah projek akhir berupa Pendaftaran Volunteer IT (Relawan Teknologi)</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div> 
+                    
+                    <footer class="about-footer-dark">
+                        <div class="footer-left">
+                            <h2 class="footer-name">JORDAN MARPAUNG</h2>
+                            <p class="footer-copyright">© 2026 — About Me.</p>
+                        </div>
+                        <div class="footer-right">
+                            <a href="https://github.com" target="_blank" class="footer-social-icon">
+                                <i class="fa-brands fa-github"></i>
+                            </a>
+                            <a href="https://linkedin.com" target="_blank" class="footer-social-icon">
+                                <i class="fa-brands fa-linkedin"></i>
+                            </a>
+                            <a href="https://instagram.com" target="_blank" class="footer-social-icon">
+                                <i class="fa-brands fa-square-instagram"></i>
+                            </a>
+                        </div>
+                    </footer>
+
+                </div> 
+            </div> 
+
+            <div id="project-page-container" class="project-page-slide-out">
+                
+                <div class="back-btn-pf" onclick="backToMenu()">
+                    <img src="back.png" width="20" style="filter: invert(1);">
+                </div>
+
+                <div class="project-scroll-wrapper">
+
+                    <div class="project-header-top">
+                        <h1 class="project-title-banner">ALL PROJECT</h1>
+                        <p class="project-subtitle-hint">Ini project ku yah guys selamat membaca</p>
+                    </div>
+
+                    <div class="project-intro-banner">
+                        <img src="backgrouns13.jpg" alt="Technology Background" class="intro-banner-bg-img">
+                        <div class="project-intro-text-box">
+                            Here’s a look at the projects I’ve worked on over the past 6 semesters, from university assignments to my own personal projects
+                        </div>
+                    </div>
+
+                    <div class="project-chess-gallery">
+                        <div class="gallery-box box-style-white">
+                            <img src="proyek1.png" alt="Project 1">
+                        </div>
+                        <div class="gallery-box box-style-brown-dark">
+                            <img src="proyek 2.png" alt="Project 2">
+                        </div>
+                        <div class="gallery-box box-style-white">
+                            <img src="proyek3.png" alt="Project 3">
+                        </div>
+                        <div class="gallery-box box-style-coral">
+                            <img src="proyek4.png" alt="Project 4">
+                        </div>
+                        <div class="gallery-box box-style-white">
+                            <img src="proyek5.png" alt="Project 5">
+                        </div>
+                        <div class="gallery-box box-style-black-red">
+                            <img src="proyek 6.png" alt="Project 6">
+                        </div>
+                        <div class="gallery-box box-style-white">
+                            <img src="proyek 7.png" alt="Project 7">
+                        </div>
+                        <div class="gallery-box box-style-terracotta">
+                            <img src="projek 8.png" alt="Project 8">
+                        </div>
+                        <div class="gallery-box box-style-white">
+                            <img src="proyek 9.png" alt="Project 9">
+                        </div>
+                        <div class="gallery-box box-style-navy">
+                            <img src="proyek 10.png" alt="Project 10">
+                        </div>
+                    </div>
+
+                    <div class="parallax-reveal-wrapper">  
+                        <div class="parallax-mask jm-mask-top">
+                            <h1 class="jm-text">J</h1>
+                        </div>
+
+                        <div class="parallax-content-container">
+                            <div class="project-header">
+                                <h2 class="section-title">My Projects</h2>
+                            </div>
+                            
+                            <div class="new-project-overview-grid">
+                                <div class="modern-project-card">
+                                    <div class="card-media-header"><img src="proyek1.png" alt="Healthy Foods Website"></div>
+                                    <div class="card-info-body">
+                                        <h3 class="card-project-title">Healthy Foods E-Commerce</h3>
+                                        <p class="card-project-desc">Pengembangan antarmuka website penjualan makanan sehat, berfokus pada desain yang bersih, navigasi menu yang responsif, dan pengalaman belanja yang interaktif.</p>
+                                        <div class="card-tech-badges">
+                                            <span class="badge-item">REACT</span>
+                                            <span class="badge-item">TAILWIND CSS</span>
+                                            <span class="badge-item">JAVASCRIPT</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="modern-project-card">
+                                    <div class="card-media-header"><img src="proyek 2.png" alt="Ramadhan Imsakiyah"></div>
+                                    <div class="card-info-body">
+                                        <h3 class="card-project-title">Ramadhan Imsakiyah</h3>
+                                        <p class="card-project-desc">Aplikasi jadwal digital interaktif untuk memantau waktu imsak dan salat 5 waktu secara real-time di berbagai kota di Indonesia menggunakan integrasi API wilayah.</p>
+                                        <div class="card-tech-badges">
+                                            <span class="badge-item">REACT</span>
+                                            <span class="badge-item">TYPESCRIPT</span>
+                                            <span class="badge-item">TAILWIND CSS</span>
+                                            <span class="badge-item">API INTEGRATION</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="modern-project-card">
+                                    <div class="card-media-header"><img src="proyek3.png" alt="NASA Website Clone"></div>
+                                    <div class="card-info-body">
+                                        <h3 class="card-project-title">NASA Website Clone — Web 1 Project</h3>
+                                        <p class="card-project-desc">Ini adalah proyek akhir saya untuk semester 3 pada mata kuliah Web 1. Melalui proyek kloning website NASA ini, saya mengimplementasikan hasil pembelajaran dasar-dasar frontend development.</p>
+                                        <div class="card-tech-badges">
+                                            <span class="badge-item">HTML5</span>
+                                            <span class="badge-item">TAILWIND CSS</span>
+                                            <span class="badge-item">VANILLA JS</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="modern-project-card">
+                                    <div class="card-media-header"><img src="proyek4.png" alt="Cybercup Website Cloning"></div>
+                                    <div class="card-info-body">
+                                        <h3 class="card-project-title">Cybercup Website Cloning</h3>
+                                        <p class="card-project-desc">Proyek kompetisi event kampus Cybercup kategori cloning website. Tantangannya adalah mereplikasi tampilan sekurat mungkin dan melakukan fetching data produk. Berhasil meraih Juara 1.</p>
+                                        <div class="card-tech-badges">
+                                            <span class="badge-item">HTML5</span>
+                                            <span class="badge-item">CSS3</span>
+                                            <span class="badge-item">JAVASCRIPT</span>
+                                            <span class="badge-item">API FETCHING</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="modern-project-card">
+                                    <div class="card-media-header"><img src="proyek5.png" alt="Ramadhan Ibadah Tracker"></div>
+                                    <div class="card-info-body">
+                                        <h3 class="card-project-title">Ramadhan Ibadah Tracker</h3>
+                                        <p class="card-project-desc">Aplikasi berbasis web untuk memantau dan mencatat perkembangan ibadah harian secara interaktif dengan visualisasi progress bar.</p>
+                                        <div class="card-tech-badges">
+                                            <span class="badge-item">REACT</span>
+                                            <span class="badge-item">CSS MODULES</span>
+                                            <span class="badge-item">JAVASCRIPT</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="modern-project-card">
+                                    <div class="card-media-header"><img src="proyek 6.png" alt="Kalkulator Zakat Digital"></div>
+                                    <div class="card-info-body">
+                                        <h3 class="card-project-title">Kalkulator Zakat Digital</h3>
+                                        <p class="card-project-desc">Aplikasi alat hitung finansial berbasis web untuk mempermudah perhitungan kewajiban zakat penghasilan dan emas secara instan, tepat, dan minimalis.</p>
+                                        <div class="card-tech-badges">
+                                            <span class="badge-item">HTML5</span>
+                                            <span class="badge-item">CSS GRADIENT</span>
+                                            <span class="badge-item">JAVASCRIPT</span>
+                                            <span class="badge-item">MATH</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="modern-project-card">
+                                    <div class="card-media-header"><img src="proyek 7.png" alt="Academic System"></div>
+                                    <div class="card-info-body">
+                                        <h3 class="card-project-title">Perguruan Advent Bogor Online Academic System</h3>
+                                        <p class="card-project-desc">Platform akademik SMP/SMA untuk digitalisasi pendaftaran online, manajemen pembayaran SPP, serta otomatisasi pembagian tugas dan jadwal pelajaran.</p>
+                                        <div class="card-tech-badges">
+                                            <span class="badge-item">REACT</span>
+                                            <span class="badge-item">NESTJS</span>
+                                            <span class="badge-item">POSTGRESQL</span>
+                                            <span class="badge-item">MIDTRANS API</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="modern-project-card">
+                                    <div class="card-media-header"><img src="proyek 10.png" alt="MieBreadGo"></div>
+                                    <div class="card-info-body">
+                                        <h3 class="card-project-title">MieBreadGo — Android App</h3>
+                                        <p class="card-project-desc">Aplikasi mobile Android untuk simulasi penjualan kuliner, dilengkapi fitur penjelajahan katalog produk, manajemen keranjang, dan sistem konfirmasi pesanan.</p>
+                                        <div class="card-tech-badges">
+                                            <span class="badge-item">ANDROID STUDIO</span>
+                                            <span class="badge-item">ROOM DATABASE</span>
+                                            <span class="badge-item">RETROFIT API</span>
+                                            <span class="badge-item">GLIDE</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <footer class="about-footer-dark">
+                                <div class="footer-left">
+                                    <h2 class="footer-name">JORDAN MARPAUNG</h2>
+                                    <p class="footer-copyright">© 2026 — Project.</p>
+                                </div>
+                                <div class="footer-right">
+                                    <a href="https://github.com/jordanmarpaung" target="_blank" class="footer-social-icon"><i class="fa-brands fa-github"></i></a>
+                                    <a href="https://www.linkedin.com/in/jordan-marpaung-74a830399" target="_blank" class="footer-social-icon"><i class="fa-brands fa-linkedin"></i></a>
+                                    <a href="https://www.instagram.com/dann_aunq" target="_blank" class="footer-social-icon"><i class="fa-brands fa-square-instagram"></i></a>
+                                </div>
+                            </footer>
+                        </div>
+
+                    </div>
+
+                </div> 
+            </div> 
+
+            <div id="education-page-container" class="sub-page-slide-out">
+                <div class="back-btn-pf" onclick="backToMenu('tech', event)">
+                    <img src="back.png" width="20" style="filter: invert(1);">
+                </div>
+
+                <div class="education-scroll-wrapper">
+                    <div class="education-header">
+                        <h1 class="outline-text">Certificate</h1>
+                    </div>
+
+                    <div class="cert-list">
+                        <div class="cert-item">
+                            <div class="cert-logo-box">
+                                <img src="dicoding_cover.jpg" alt="Dicoding">
+                            </div>
+                            <div class="cert-img-box">
+                                <img src="serti 1.jpeg" alt="Sertifikat Jordan">
+                            </div>
+                        </div>
+
+                        <div class="cert-item">
+                            <div class="cert-logo-box">
+                                <img src="dicoding_cover.jpg" alt="Dicoding">
+                            </div>
+                            <div class="cert-img-box">
+                                <img src="serti 2.jpeg" alt="Sertifikat Jordan">
+                            </div>
+                        </div>
+
+                        <div class="cert-item">
+                            <div class="cert-logo-box" style="background: #2e7d32;">
+                                <img src="logo nya.png" alt="Logo">
+                            </div>
+                            <div class="cert-img-box">
+                                <img src="serti 3.jpeg" alt="Sertifikat Jordan">
+                            </div>
+                        </div>
+                        <div class="cert-item">
+                            <div class="cert-logo-box" style="background: #2e7d32;">
+                                <img src="dicoding_cover.jpg" alt="Logo">
+                            </div>
+                            <div class="cert-img-box">
+                                <img src="serti 4.jpeg  " alt="Sertifikat Jordan">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            </div> 
+    </div>
+    
+    <script src="script.js"></script>
+    <script src="menu.js"></script>
+    <script src="pf.js"></script>
+    <script src="about.js"></script>
+    <script src="project.js"></script>
+    <script src="education.js"></script>
+</body>
+</html>
